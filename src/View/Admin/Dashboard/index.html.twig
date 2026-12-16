@@ -30,7 +30,7 @@
 						<td>{{ reservation.date_exit|date('d/m/Y') }}</td>
 						<td>{{ reservation.demand }}</td>
 						<td>
-							<a href="dashboard/delete?id={{ reservation.id_reservation }}" class="uk-button uk-button-danger">Supprimer</a>
+							<form method="post" action="/admin/dashboard/delete?id={{ reservation.id_reservation }}" style="display:inline" onsubmit="return confirm('Supprimer ?');"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" class="uk-button uk-button-danger">Supprimer</button></form>
 						</td>
 					</tr>
 				{% endfor %}

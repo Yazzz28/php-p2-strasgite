@@ -45,7 +45,7 @@
 						</td>
 						<td>
 							<a href="/dashboard/chambre/edit?id={{stuff.id}}" class="uk-button uk-button-primary">Modifier</a>
-							<a href="/dashboard/chambre/delete?id={{stuff.id}}" class="uk-button uk-button-danger">Supprimer</a>
+							<form method="post" action="/dashboard/chambre/delete?id={{ stuff.id }}" style="display:inline" onsubmit="return confirm('Supprimer ?');"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" class="uk-button uk-button-danger">Supprimer</button></form>
 						</td>
 					</tr>
 				{% endfor %}

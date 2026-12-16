@@ -11,6 +11,7 @@ class ItemController extends AbstractController
      */
     public function index(): string
     {
+        $this->requireAdmin();
         $itemManager = new ItemManager();
         $items = $itemManager->selectAll('title');
 
@@ -22,6 +23,7 @@ class ItemController extends AbstractController
      */
     public function show(int $id): string
     {
+        $this->requireAdmin();
         $itemManager = new ItemManager();
         $item = $itemManager->selectOneById($id);
 
@@ -33,6 +35,7 @@ class ItemController extends AbstractController
      */
     public function edit(int $id): ?string
     {
+        $this->requireAdmin();
         $itemManager = new ItemManager();
         $item = $itemManager->selectOneById($id);
 
@@ -61,6 +64,7 @@ class ItemController extends AbstractController
      */
     public function add(): ?string
     {
+        $this->requireAdmin();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // clean $_POST data
             $item = array_map('trim', $_POST);
@@ -83,6 +87,7 @@ class ItemController extends AbstractController
      */
     public function delete(): void
     {
+        $this->requireAdmin();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id = trim($_POST['id']);
             $itemManager = new ItemManager();

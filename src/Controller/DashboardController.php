@@ -33,6 +33,8 @@ class DashboardController extends AbstractController
     }
     public function deleteReservation($id)
     {
+        $this->requireAdmin();
+        $this->requirePost();
         if (!isset($_SESSION['isadmin']) || $_SESSION['isadmin'] === 0 || !isset($_SESSION['islogin'])) {
             header('Location:/');
         } else {

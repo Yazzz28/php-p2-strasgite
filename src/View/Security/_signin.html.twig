@@ -6,6 +6,7 @@
 	<h1 class="uk-heading-bullet">Inscription</h1>
 	<div class="line"></div>
 	<form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
 		{% if errors.compte is defined %}
 			<div class="uk-alert-danger" uk-alert>
 				<a class="uk-alert-close" uk-close></a>
