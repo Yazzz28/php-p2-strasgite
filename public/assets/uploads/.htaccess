@@ -1,0 +1,5 @@
+# Uploaded files are data: never let the server run them as code.
+<FilesMatch "\.(php[0-9]?|phtml|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
+Options -ExecCGI

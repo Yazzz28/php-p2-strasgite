@@ -20,6 +20,8 @@ class DashboardContactController extends AbstractController
 
     public function deleteMesssage(): void
     {
+        $this->requireAdmin();
+        $this->requirePost();
         $contactManager = new ContactManager();
         $contactManager->delete($_GET['id']);
         header('Location:/admin/Contact');

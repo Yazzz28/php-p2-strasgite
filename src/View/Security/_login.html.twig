@@ -4,6 +4,7 @@ endblock %} {% block content %}
     <h1>Merci de vous connecter</h1>
     <div class="line"></div>
     <form method="POST">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
         <div class="uk-margin">
             <div class="uk-inline">
                 <span class="uk-form-icon" uk-icon="icon: user"></span>

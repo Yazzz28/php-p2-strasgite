@@ -1,6 +1,7 @@
 {% extends 'layout.html.twig' %}
 {% block content %}
 <form class="form-reservation" method="Post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
     <fieldset class="uk-fieldset">
         <legend class="uk-legend">Votre réservation</legend>
         <div class="uk-margin">

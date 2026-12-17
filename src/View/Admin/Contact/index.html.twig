@@ -31,7 +31,7 @@
 						<td>{{ messages.reason }}</td>
 						<td>{{ messages.content }}</td>
 						<td>
-							<a href="/Contact/delete?id={{ messages.id }}" class="uk-button uk-button-danger">Supprimer</a>
+							<form method="post" action="/Contact/delete?id={{ messages.id }}" style="display:inline" onsubmit="return confirm('Supprimer ?');"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" class="uk-button uk-button-danger">Supprimer</button></form>
 						</td>
 					</tr>
 				{% endfor %}

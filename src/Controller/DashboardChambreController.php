@@ -26,6 +26,7 @@ class DashboardChambreController extends AbstractController
 
     public function new()
     {
+        $this->requireAdmin();
         $categorieManager = new CategorieManager();
         $optionManager = new OptionManager();
         $errors = [];
@@ -70,6 +71,8 @@ class DashboardChambreController extends AbstractController
 
     public function deleteChambre(): void
     {
+        $this->requireAdmin();
+        $this->requirePost();
         $dashboardCManager = new DashboardChambreManager();
         $dashboardCManager->delete($_GET['id']);
         header('Location:/admin/Chambre');
@@ -77,6 +80,7 @@ class DashboardChambreController extends AbstractController
 
     public function editChambre(int $id)
     {
+        $this->requireAdmin();
         $dashboardCManager = new DashboardChambreManager();
         $categorieManager = new CategorieManager();
         $optionManager = new OptionManager();
@@ -111,6 +115,8 @@ class DashboardChambreController extends AbstractController
 
     public function addFiles()
     {
+        $this->requireAdmin();
+        $this->requirePost();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $uploadDir = __DIR__ . '/../../public/assets/uploads/';
             if (!is_dir($uploadDir)) {
@@ -118,10 +124,19 @@ class DashboardChambreController extends AbstractController
             }
             $chambreId = $_POST['id'];
             $imageManager = new ImageManager();
+            $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
+            $finfo = new \finfo(FILEINFO_MIME_TYPE);
             foreach ($_FILES['img']['tmp_name'] as $index => $tmpName) {
-                $fileName = $_FILES['img']['name'][$index];
-                move_uploaded_file($tmpName, $uploadDir . $fileName);
-                $imageManager->insertImage($chambreId, $uploadDir . $fileName, $fileName);
+                // Images only (checked on the content, not the name), 5 MB max, random file name:
+                // an uploaded file can never be a script run by the server.
+                $mime = is_uploaded_file($tmpName) ? $finfo->file($tmpName) : false;
+                if (!isset($allowed[$mime]) || $_FILES['img']['size'][$index] > 5 * 1024 * 1024) {
+                    continue;
+                }
+                $fileName = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
+                if (move_uploaded_file($tmpName, $uploadDir . $fileName)) {
+                    $imageManager->insertImage($chambreId, '/assets/uploads/' . $fileName, $fileName);
+                }
             }
             header('Location:/admin/Chambre');
         }

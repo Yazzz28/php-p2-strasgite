@@ -29,6 +29,8 @@ class SecurityController extends AbstractController
                 $user = $userManager->userLogin($_POST);
 
                 if ($user && password_verify($_POST['password'], $user['password'])) {
+                    // New session id on login (prevents session fixation).
+                    session_regenerate_id(true);
                     $_SESSION['islogin'] = true;
                     $_SESSION['isadmin'] = $user['isadmin'];
                     $_SESSION['email'] = $user['email'];
